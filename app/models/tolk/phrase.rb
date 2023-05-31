@@ -23,5 +23,7 @@ module Tolk
     scope :containing_text, lambda { |query|
       where("tolk_phrases.key LIKE ?", "%#{query}%")
     }
-  end
+    scope :not_starting_with_text, lambda {|query|
+      where.not("tolk_phrases.key LIKE ?", "#{query}%")
+    }  end
 end
