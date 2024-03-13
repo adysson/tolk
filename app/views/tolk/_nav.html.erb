@@ -10,7 +10,7 @@
       current = 'search'
     end
     phrases_without_translation_count = @locale.count_phrases_without_translation
-    completed_translations_count = Tolk::Phrase.count - phrases_without_translation_count
+    completed_translations_count = @locale.scoped_phrases.count - phrases_without_translation_count
   %>
   <a href="<%= locale_path(@locale) %>" <% if current == 'missing' %>class="current"<% end %>>
     Phrases missing translation
