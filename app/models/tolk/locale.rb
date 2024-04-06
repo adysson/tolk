@@ -219,6 +219,12 @@ module Tolk
     def scoped_phrases
       scoped_phrases = Tolk::Phrase.not_starting_with_text('wice_grid')
       scoped_phrases = scoped_phrases.not_starting_with_text('ui') if NAMES_WITH_UI_TRANSLATIONS.exclude?(name)
+      scoped_phrases = scoped_phrases.not_starting_with_text('activerecord').not_starting_with_text('api')
+      scoped_phrases = scoped_phrases.not_starting_with_text('date').not_starting_with_text('datetime')
+      scoped_phrases = scoped_phrases.not_starting_with_text('errors.format').not_starting_with_text('errors.messages')
+      scoped_phrases = scoped_phrases.not_starting_with_text('helpers').not_starting_with_text('number')
+      scoped_phrases = scoped_phrases.not_starting_with_text('support').not_starting_with_text('time')
+      scoped_phrases = scoped_phrases.not_starting_with_text('views').not_starting_with_text('will_paginate')
       scoped_phrases
     end
 
